@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p class="subtitle">为5-9岁儿童制作的趣味识字学习小报</p>
+        </header>
+
+        <main class="main">
+            <!-- API密钥设置区域 -->
+            <div class="api-settings" id="apiSettings">
+                <div class="api-header">
+                    <h3>🔑 API设置</h3>
+                    <button class="toggle-btn" id="toggleApiSettings">▼</button>
+                </div>
+                <div class="api-content" id="apiContent">
+                    <div class="form-group">
+                        <label for="apiKey">Nano Banana Pro API密钥:</label>
+                        <input type="password" id="apiKey" placeholder="请输入您的API密钥">
+                        <button class="save-btn" id="saveApiKey">保存</button>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="useProxy" checked>
+                            使用代理服务器（推荐）
+                        </label>
+                        <p class="api-tip-small">如果遇到连接问题，可以取消此项</p>
+                    </div>
+                    <p class="api-tip">💡 您的API密钥将安全存储在浏览器本地</p>
+                    <p class="api-tip">💡 如果生成失败，请取消勾选"使用代理服务器"选项</p>
+                    <p class="api-tip">💡 如果下载失败，请使用"新窗口打开"按钮，然后右键另存为</p>
+                </div>
+            </div>
+
+            <!-- 主题选择区域 -->
+            <div class="theme-section">
+                <h2>📚 选择主题</h2>
+                <div class="form-group">
+                    <label for="themeSelect">请选择小报主题:</label>
+                    <select id="themeSelect">
+                        <option value="">-- 请选择主题 --</option>
+                        <option value="supermarket">超市</option>
+                        <option value="hospital">医院</option>
+                        <option value="park">公园</option>
+                        <option value="school">学校</option>
+                        <option value="zoo">动物园</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="titleDisplay">小报标题:</label>
+                    <input type="text" id="titleDisplay" readonly placeholder="选择主题后将自动显示标题">
+                </div>
+
+                <button class="generate-btn" id="generateBtn" disabled>
+                    <span class="btn-icon">✨</span>
+                    <span class="btn-text">生成识字小报</span>
+                </button>
+            </div>
+
+            <!-- 生成进度区域 -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <h3>⏳ 正在生成中...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">准备生成...</p>
+            </div>
+
+            <!-- 结果展示区域 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>🎉 生成完成！</h3>
+                <div class="result-image-container">
+                    <img id="resultImage" alt="生成的识字小报" loading="lazy">
+                    <div class="image-actions">
+                        <button class="download-btn" id="downloadBtn">
+                            <span class="btn-icon">⬇️</span>
+                            <span class="btn-text">下载图片</span>
+                        </button>
+                        <button class="open-btn" id="openBtn">
+                            <span class="btn-icon">🔗</span>
+                            <span class="btn-text">新窗口打开</span>
+                        </button>
+                        <button class="new-btn" id="newBtn">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">生成新的</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 错误提示区域 -->
+            <div class="error-section" id="errorSection" style="display: none;">
+                <h3>❌ 生成失败</h3>
+                <p class="error-message" id="errorMessage"></p>
+                <button class="retry-btn" id="retryBtn">重试</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 儿童识字小报生成器 | 使用 Nano Banana Pro API</p>
+        </footer>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>处理中，请稍候...</p>
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="js/themes.js"></script>
+    <script src="js/pinyin.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
